@@ -28,16 +28,19 @@ section{padding-top:clamp(88px,13vw,190px)}
 <style>
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:color .35s,background .35s}
 header .w{display:flex;justify-content:space-between;align-items:center;height:72px}
-.logo{font-size:19px;font-weight:700;letter-spacing:-.02em;text-decoration:none;padding-block:10px}
+.logo{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 16;font-size:23px;font-weight:500;letter-spacing:-.02em;text-decoration:none;padding-block:10px}
 .nav{display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500}.nav a{position:relative;padding-block:10px;text-decoration:none}
 .nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.7,.1,1)}.nav a:hover::after,.nav a[aria-current]::after{transform:none!important;transform-origin:left}
 .nav .cta{background:var(--ink);color:var(--bg);border-radius:99px;padding:9px 20px;transition:background .3s}.nav .cta:hover{background:var(--hot)}
-#mb{display:none;width:48px;height:48px;border-radius:50%;background:var(--ink);position:relative;margin-right:-4px;transition:background .35s}#mb i{position:absolute;left:15px;right:15px;height:1.5px;background:var(--bg);top:20px;transition:transform .4s cubic-bezier(.2,.7,.1,1),top .4s}#mb i+i{top:27px}
+#mb{display:none;width:48px;height:48px;position:relative;margin-right:-10px}#mb i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;top:19px;transition:transform .4s cubic-bezier(.2,.7,.1,1),top .4s}#mb i+i{top:28px}
 #menu{position:fixed;inset:0;z-index:20;background:#0f1115;color:#f4f4f1;display:flex;flex-direction:column;justify-content:space-between;padding:112px max(16px,2.4vw) 32px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .65s cubic-bezier(.7,0,.15,1),visibility 0s .65s;overflow-y:auto}
-#menu nav a{display:flex;justify-content:space-between;align-items:center;font-size:clamp(38px,11.5vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1.2;padding-block:15px;border-bottom:1px solid #ffffff2b;text-decoration:none;opacity:0;transform:translateY(34px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.1,1)}#menu nav a::after{content:"";width:13px;height:13px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);opacity:.55;margin-right:6px}
-#menu .to{font-size:18px;padding-block:10px;width:max-content}#menu a:hover{color:#a9bdf8}
+#menu nav,#menu .to{position:relative}#menu canvas{position:absolute;left:0;bottom:0;width:100%;height:58%;opacity:.75}
+#menu nav a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 16;font-size:clamp(44px,13.2vw,68px);font-weight:400;letter-spacing:-.03em;line-height:1.1;padding-block:11px;text-decoration:none;opacity:0;transform:translateY(34px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.1,1),color .3s}
+#menu nav small{font:400 14px "Noto Sans KR",sans-serif;letter-spacing:0;color:#a5a6ab}
+#menu .to{font-size:16px;padding-block:12px;width:max-content;text-decoration-thickness:1px}#menu a:hover{color:#a9bdf8}
 .open #menu{clip-path:inset(0);visibility:visible;transition:clip-path .65s cubic-bezier(.7,0,.15,1),visibility 0s}.open #menu nav a{opacity:1;transform:none;transition-delay:calc(.22s + var(--n)*70ms)}
-.open header{background:transparent;color:#f4f4f1;-webkit-backdrop-filter:none;backdrop-filter:none}.open #mb{background:#f4f4f1}.open #mb i{background:#0f1115;top:23px;transform:rotate(45deg)}.open #mb i+i{top:23px;transform:rotate(-45deg)}html.open{overflow:hidden}
+.open #mb,.open #mb:hover{color:#f4f4f1}
+.open header{background:transparent;color:#f4f4f1;-webkit-backdrop-filter:none;backdrop-filter:none}.open #mb i{top:23px;transform:rotate(45deg)}.open #mb i+i{top:23px;transform:rotate(-45deg)}html.open{overflow:hidden}
 @media(max-width:760px){header .w{height:68px}.nav{display:none}#mb{display:block}}@media(min-width:761px){#menu{display:none}}
 .name{container-type:inline-size;margin-top:clamp(18px,2.2vw,34px)}
 h1{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 16;font-size:19cqw;line-height:1;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;padding-bottom:.17em;margin-left:-.02em}h1>span{display:inline-block;padding-right:.05em}
@@ -52,8 +55,8 @@ h1 span{display:inline-block}.js h1 span{animation:up 1s cubic-bezier(.2,.75,.1,
 dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;border-top:1px solid var(--soft);padding-block:10px}dt{padding-top:2px}
 @media(max-width:760px){.pic,.bio{grid-column:1/-1}}
 </style>
-<header><div class="w"><a class="logo" href="#top">한서윤</a><nav class="nav" aria-label="주 메뉴"><a href="#research">연구</a><a href="#papers">논문</a><a href="#cv">이력</a><a class="cta" href="#contact">연락하기</a></nav><button id="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
-<div id="menu"><nav aria-label="모바일 메뉴"><a href="#research" style="--n:0">연구</a><a href="#papers" style="--n:1">논문</a><a href="#cv" style="--n:2">이력</a><a href="#contact" style="--n:3">연락</a></nav><a class="to" href="mailto:seoyun@example.com">seoyun@example.com</a></div>
+<header><div class="w"><a class="logo" href="#top">Seoyun Han</a><nav class="nav" lang="en" aria-label="주 메뉴"><a href="#research">Research</a><a href="#papers">Publications</a><a href="#cv">CV</a><a class="cta" href="#contact">Contact</a></nav><button id="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div id="menu"><canvas id="mwave" aria-hidden="true"></canvas><nav aria-label="모바일 메뉴"><a href="#research" style="--n:0"><span lang="en">Research</span><small>연구</small></a><a href="#papers" style="--n:1"><span lang="en">Publications</span><small>논문</small></a><a href="#cv" style="--n:2"><span lang="en">CV</span><small>이력</small></a><a href="#contact" style="--n:3"><span lang="en">Contact</span><small>연락</small></a></nav><a class="to" href="mailto:seoyun@example.com">seoyun@example.com</a></div>
 <div class="w">
 <main>
 <div class="name"><h1 aria-label="Seoyun Han" id="nm">SEOYUN HAN</h1></div>
@@ -127,7 +130,7 @@ $('nm').innerHTML='<span aria-hidden="true">'+[...'Seoyun Han'].map((c,i)=>c==='
 /* 이름을 화면 폭에 꼭 맞춘다 */
 const fit=()=>{const h=$('nm');h.style.fontSize='100px';h.style.fontSize=100*h.parentNode.clientWidth/h.firstChild.getBoundingClientRect().width+'px'};fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
 /* 메뉴 */
-const root=document.documentElement,mb=$('mb'),menu=v=>{root.classList.toggle('open',v);mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'메뉴 닫기':'메뉴 열기')};
+const root=document.documentElement,mb=$('mb'),menu=v=>{root.classList.toggle('open',v);if(still&&v)draw(9e3);mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'메뉴 닫기':'메뉴 열기')};
 mb.onclick=()=>menu(!root.classList.contains('open'));$('menu').onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false)}});matchMedia('(min-width:761px)').addEventListener('change',()=>menu(false));
 if('IntersectionObserver'in window){const no=new IntersectionObserver(v=>v.forEach(e=>{const a=document.querySelector(`.nav a[href="#${e.target.id}"]`);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});['research','papers','cv'].forEach(i=>no.observe($(i)))}
 const P=[[2026,'저널','Shade at Walking Height: Street-Level Heat in Dense Neighborhoods','도시기후 저널 (가상)','해가 움직이는 동안 건물 그림자가 보행로의 체감온도를 어떻게 바꾸는지, 걷는 사람의 높이에서 측정했습니다.'],[2025,'학회','Who Walks in the Heat? Mapping Exposure Beyond District Averages','도시환경 학술대회 (가상)','같은 동네 안에서도 더위에 노출되는 시간이 다르다는 점을 보행 경로로 살폈습니다.'],[2025,'저널','Placing Cooling Shelters under Limited Budgets','공간계획 저널 (가상)','걸어서 닿을 수 있는 사람을 기준으로 쉼터 위치를 고르는 방법을 제안했습니다.'],[2024,'학회','Low-Cost Sensors for Alley Microclimates','환경센싱 워크숍 (가상)','저가 센서를 골목에서 쓰기 위한 설치 높이와 보정 절차를 정리했습니다.']];
@@ -190,11 +193,11 @@ const SK=[...$('sun').querySelectorAll('path[fill-opacity]')],SD=[...$('sun').qu
 function sun(t){const a=Math.PI*(.5+.36*Math.cos(t/4200)),sx=200-220*Math.cos(a),k=(200-sx)/220;SC.setAttribute('cx',sx);SC.setAttribute('cy',G-230*Math.sin(a));
  B.forEach((b,i)=>{const o=-k*b[2]*.9,x=b[0],w=b[1],y=G+34+b[2]*.2;SK[i].setAttribute('d',`M${x} ${G}H${x+w}L${x+w-o} ${y}H${x-o}Z`);const s=w*(.22+.3*Math.abs(k)),l=k>0?x+w-s:x;SD[i].setAttribute('d',`M${l} ${G}V${G-b[2]}H${l+s}V${G}Z`)})}
 /* 바닥의 열 흐름 선 */
-const V=$('wave'),Y=V.getContext('2d');let vx=.5,vp=0,von=false;
+const V=$('wave'),MW=$('mwave');let vx=.5,vp=0,von=false;
 V.parentNode.onpointermove=e=>{vx=e.clientX/innerWidth;von=true};V.parentNode.onpointerleave=()=>von=false;
-function wave(t){const[w,h]=size(V);vp+=((von?1:0)-vp)*.05;Y.clearRect(0,0,w,h);Y.lineWidth=Math.max(1,w/1100);for(let i=0;i<46;i++){const blue=i%6===2;Y.beginPath();Y.strokeStyle=blue?'#7f9bff':'#f4f4f1';Y.globalAlpha=blue?.95:.12+.4*Math.sin(i/45*3.14);for(let x=0;x<=w+1;x+=w/120){const u=x/w,y=h*(.55+(i-22.5)/46*(.07+.4*Math.sin(u*3.3+.4+t/5200)**2+vp*.3*Math.exp(-((u-vx)**2)*40))+.055*Math.sin(u*6+t/1700+i*.05));x?Y.lineTo(x,y):Y.moveTo(x,y)}Y.stroke()}Y.globalAlpha=1}
+const waves=V=>{const Y=V.getContext('2d');return t=>{if(V===MW&&!root.classList.contains('open'))return;const[w,h]=size(V);if(!w)return;vp+=((von?1:0)-vp)*.05;Y.clearRect(0,0,w,h);Y.lineWidth=Math.max(1,w/1100);for(let i=0;i<46;i++){const blue=i%6===2;Y.beginPath();Y.strokeStyle=blue?'#7f9bff':'#f4f4f1';Y.globalAlpha=blue?.95:.12+.4*Math.sin(i/45*3.14);for(let x=0;x<=w+1;x+=w/120){const u=x/w,y=h*(.55+(i-22.5)/46*(.07+.4*Math.sin(u*3.3+.4+t/5200)**2+vp*.3*Math.exp(-((u-vx)**2)*40))+.055*Math.sin(u*6+t/1700+i*.05));x?Y.lineTo(x,y):Y.moveTo(x,y)}Y.stroke()}Y.globalAlpha=1}};
 
-const seen=new Map(),jobs=[[C,face],...PT.map(o=>[o.el,pat(o)]),[$('sun'),sun],[V,wave]];
+const seen=new Map(),jobs=[[C,face],...PT.map(o=>[o.el,pat(o)]),[$('sun'),sun],[V,waves(V)],[MW,waves(MW)]];
 function draw(t){jobs.forEach(j=>j[1](t))}
 if(still){draw(9e3);addEventListener('resize',()=>draw(9e3))}
 else{const vis=new IntersectionObserver(s=>s.forEach(e=>seen.set(e.target,e.isIntersecting)),{rootMargin:'120px'});jobs.forEach(j=>vis.observe(j[0]));
