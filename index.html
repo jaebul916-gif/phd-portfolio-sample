@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박사생 리서치 포트폴리오 샘플</title>
+<meta name="claude:search" content="A sample research portfolio website for a PhD candidate, in Korean. Minimal white page with hairline rules, a very large name, a portrait slot, three research topics with line drawings, a filterable publication list with citation copy, CV timeline and contact. Responsive for desktop and mobile. Also: academic CV site, researcher homepage.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121211);--ink:light-dark(#151514,#f1f0ec);--sub:light-dark(#5d5c58,#aaa8a1);--line:light-dark(#151514,#77756f);--soft:light-dark(#dddbd5,#35342f);--fill:light-dark(#f8dccf,#4a2418);--hot:light-dark(#c93a12,#ff8357)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hanken Grotesk","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.03em}
+h3{font-size:20px;line-height:1.4;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--hot)}
+.m,button{font:14px/1.5 "DM Mono","Noto Sans KR",monospace}
+.s{color:var(--sub)}
+button{color:inherit;background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}button:hover{color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+section{padding-top:clamp(72px,10vw,136px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding-block:14px}
+nav{display:flex;gap:clamp(14px,2.4vw,30px)}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-top:clamp(20px,3vw,36px)}
+h1{font-size:clamp(52px,10.4vw,136px);line-height:.92;letter-spacing:-.055em;font-weight:700}
+.txt{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.lead{font-size:clamp(19px,2vw,25px);line-height:1.55;letter-spacing:-.015em;max-width:25em;margin-bottom:18px}
+.por{background:var(--fill);aspect-ratio:4/5;max-height:620px;width:100%;display:block}
+figcaption{padding-top:8px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.por{aspect-ratio:4/4.6}}
+</style>
+<div class="w" id="top">
+<header><span class="m">서울 · 도시환경 연구</span><nav class="m" aria-label="주 메뉴"><a href="#research">연구</a><a href="#papers">논문</a><a href="#cv">이력</a><a href="#contact">연락</a></nav></header>
+<main>
+<div class="hero">
+ <div class="txt"><h1>Seoyun<br>Han</h1>
+  <div><p class="lead">한서윤은 도시의 더위가 누구에게, 어느 골목에서 가장 먼저 닿는지 연구하는 박사과정생입니다.</p>
+  <p class="s">도시환경공학 박사과정 · 2027년 졸업 예정</p>
+  <p class="m s" style="margin-top:14px">샘플 페이지 · 이름과 내용은 모두 가상입니다</p></div></div>
+ <figure><svg class="por" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="프로필 사진 자리">
+  <path d="M250 0H400V500H330Z" fill="var(--hot)" opacity=".13"/>
+  <path d="M126 236C112 120 150 78 208 78S300 124 284 250C282 300 300 318 300 340H120C120 310 130 290 126 236Z" fill="var(--ink)"/>
+  <path d="M30 500C36 400 92 374 170 356H240C318 374 364 400 372 500Z" fill="var(--hot)"/>
+  <path d="M172 290H238V360C226 392 184 392 172 360Z" fill="var(--bg)"/>
+  <path d="M172 306C194 330 220 326 238 304V326C218 344 190 342 172 324Z" fill="var(--ink)" opacity=".18"/>
+  <path d="M148 196C148 142 168 128 206 128S264 144 264 198C264 262 238 312 206 312S148 262 148 196Z" fill="var(--bg)"/>
+  <path d="M142 212C142 140 170 112 214 112C250 112 274 142 270 210C256 186 244 160 232 144C212 170 172 178 142 212Z" fill="var(--ink)"/>
+ </svg><figcaption class="m s">프로필 사진이 들어갈 자리</figcaption></figure>
+</div>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;padding-bottom:22px}.top p{max-width:32em}
+.topic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,56px);border-top:1px solid var(--line);padding-block:24px 40px}
+.topic svg{width:100%;display:block;stroke:var(--ink);fill:none;stroke-width:1.5}
+.topic p{max-width:36em;margin-block:10px 16px}
+@media(max-width:640px){.topic{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="research"><div class="top"><h2>세 가지 연구</h2><p class="s">측정하고, 지도로 그리고, 정책으로 옮기는 순서로 이어집니다.</p></div>
+<article class="topic"><svg viewBox="0 0 420 220" role="img" aria-label="건물 단면 위로 그린 기온 곡선"><path d="M0 200H420M20 200V130H70V200M84 200V84H140V200M154 200V104H214V200M270 200V150H318V200M332 200V120H396V200"/><path d="M242 200V172M242 172C222 172 222 146 242 146S262 172 242 172"/><path d="M0 92C50 88 70 40 112 36S190 44 214 68S250 116 290 98S360 60 420 72" stroke="var(--hot)" stroke-width="4"/></svg>
+<div><h3>골목 단위 열환경 측정</h3><p>보행 높이에 설치한 센서로 건물 배치와 그늘이 체감온도를 어떻게 바꾸는지 기록합니다. 기상 관측소가 놓치는 골목 안쪽의 차이를 다룹니다.</p><span class="m s">현장 측정, 2023–현재</span></div></article>
+<article class="topic"><svg viewBox="-10 -6 420 244" role="img" aria-label="열 취약 지역 등온선 지도"><path d="M150 112C150 84 184 70 214 78S262 112 246 134S150 146 150 112Z" fill="var(--hot)" stroke="none"/><path d="M118 112C112 66 176 44 226 54S304 104 280 146S126 166 118 112ZM82 116C70 46 166 18 240 30S352 100 318 164S96 190 82 116ZM42 120C26 26 160-8 258 6S402 96 358 184S62 214 42 120Z"/></svg>
+<div><h3>폭염 취약성 지도</h3><p>기온에 고령 인구, 주거 형태, 쉼터까지의 보행 시간을 겹쳐 실제로 위험한 구역을 찾습니다. 행정동 평균에 가려진 집단을 드러내는 것이 목표입니다.</p><span class="m s">공간 통계, 2024–현재</span></div></article>
+<article class="topic"><svg viewBox="0 0 420 220" role="img" aria-label="쉼터를 잇는 그늘 보행로"><path d="M0 60H420M0 160H420M90 0V220M210 0V220M330 0V220" stroke="var(--soft)" stroke-width="10"/><path d="M20 160H90V60H210V160H330V60H400" stroke="var(--hot)" stroke-width="4"/><g fill="var(--bg)"><circle cx="90" cy="60" r="11"/><circle cx="210" cy="160" r="11"/><circle cx="330" cy="60" r="11"/></g></svg>
+<div><h3>그늘길과 쉼터 배치</h3><p>한정된 예산으로 어디에 그늘과 쉼터를 두어야 가장 많은 사람이 안전하게 걸을 수 있는지 계산하고, 주민 워크숍에서 검증합니다.</p><span class="m s">최적화와 참여 설계, 2025–현재</span></div></article>
+</section>
+
+<style>
+.f{display:flex;gap:18px}.f button{text-decoration:none}.f [aria-pressed=true]{color:var(--hot);text-decoration:underline}
+.pub{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 24px;border-top:1px solid var(--line);padding-block:20px}
+.pub[hidden]{display:none}.pub b{font-size:clamp(18px,1.8vw,22px);font-weight:500;line-height:1.35;display:block;word-break:normal}
+.pub .m{padding-top:4px}.pub button{align-self:start}
+@media(max-width:640px){.pub{grid-template-columns:minmax(0,1fr)}.pub button{justify-self:start}}
+</style>
+<section id="papers"><div class="top"><h2>논문과 발표</h2><div class="f" role="group" aria-label="논문 분류"><button aria-pressed="true" data-f="">전체</button><button aria-pressed="false" data-f="저널">저널</button><button aria-pressed="false" data-f="학회">학회</button></div></div><div id="list"></div></section>
+
+<style>
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,4vw,56px)}
+.cv h3{border-top:1px solid var(--line);padding-block:14px}.cv li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;border-top:1px solid var(--soft);padding-block:12px}.cv .m{padding-top:2px}
+@media(max-width:640px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cv"><div class="top"><h2>이력</h2></div><div class="cv">
+<div><h3>학력</h3><ul><li><span class="m s">2022–현재</span>도시환경공학 박사과정</li><li><span class="m s">2020–2022</span>도시계획학 석사</li><li><span class="m s">2016–2020</span>건축학 학사</li></ul></div>
+<div><h3>연구와 강의</h3><ul><li><span class="m s">2025</span>방문연구원, 도시기후 연구실</li><li><span class="m s">2023–현재</span>연구조교, 골목 열환경 과제</li><li><span class="m s">2023–2024</span>강의조교, 공간 데이터 분석</li></ul></div>
+<div><h3>수상과 장학</h3><ul><li><span class="m s">2025</span>학회 우수 발표상</li><li><span class="m s">2022–2024</span>대학원 연구장학금</li></ul></div>
+<div><h3>도구와 방법</h3><ul><li><span class="m s">분석</span>Python, R, QGIS</li><li><span class="m s">현장</span>센서 설치, 보행 조사, 심층 면담</li></ul></div>
+</div></section>
+</main></div>
+
+<style>
+footer{background:var(--fill);margin-top:clamp(72px,10vw,136px);padding-block:clamp(40px,6vw,80px) 28px}
+footer p{max-width:32em;margin-block:14px 24px}.mail{font-size:clamp(22px,4.4vw,52px);letter-spacing:-.035em;line-height:1.2;overflow-wrap:anywhere}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);margin-top:48px;padding-top:12px}.end a{display:inline-block;padding-block:10px}.end span{padding-block:10px}
+</style>
+<footer id="contact"><div class="w"><h2>함께 연구할 분을 찾습니다</h2><p>공동 연구, 발표 초청, 데이터 문의를 환영합니다.</p><a class="mail" href="mailto:seoyun@example.com">seoyun@example.com</a><br><button id="mail">이메일 주소 복사</button>
+<div class="end m"><span>© 2026 Seoyun Han</span><a href="#top">맨 위로</a></div></div></footer>
+
+<script>{
+const P=[[2026,'저널','Shade at Walking Height: Street-Level Heat in Dense Neighborhoods','도시기후 저널 (가상)'],[2025,'학회','Who Walks in the Heat? Mapping Exposure Beyond District Averages','도시환경 학술대회 (가상)'],[2025,'저널','Placing Cooling Shelters under Limited Budgets','공간계획 저널 (가상)'],[2024,'학회','Low-Cost Sensors for Alley Microclimates','환경센싱 워크숍 (가상)']];
+const L=document.getElementById('list');
+L.innerHTML=P.map((p,i)=>`<article class="pub" data-k="${p[1]}"><span class="m s">${p[0]}</span><div><b lang="en">${p[2]}</b><span class="s">${p[1]} · ${p[3]}</span></div><button id="c${i}" data-i="${i}">인용 복사</button></article>`).join('');
+const copy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{b.textContent='복사할 수 없음'}setTimeout(()=>b.textContent=o,1600)};
+L.onclick=e=>{const b=e.target.closest('button');if(b){const p=P[b.dataset.i];copy(b,`Han, S. (${p[0]}). ${p[2]}. ${p[3]}.`)}};
+document.getElementById('mail').onclick=e=>copy(e.currentTarget,'seoyun@example.com');
+const F=[...document.querySelectorAll('.f button')];
+F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));L.querySelectorAll('.pub').forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.k!==b.dataset.f)});
+}</script></body></html>
