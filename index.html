@@ -72,9 +72,14 @@ dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;border-top
 .pub canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y}
 @media(hover:hover){.pub:hover b{transform:translateX(12px)}}
 @media(max-width:760px){.side,#list{grid-column:1/-1}.side{margin-bottom:36px}.pub>div{grid-template-columns:minmax(0,1fr) 92px;gap:10px 16px}.pub b{font-size:23px}}
+.star{padding-block:0 64px}.star::before{display:none}.star>div{background:#2445bd;color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.star .tx{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}.star b{font-size:clamp(28px,3.5vw,48px);line-height:1.08;margin-block:14px 18px}.star button{align-self:start}.star button:hover{color:#ffe28a}
+.star svg{width:100%;height:100%;min-height:300px;display:block}
+#lead{margin-bottom:clamp(52px,6.5vw,96px)}.star.pub>div{gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}.star.pub{padding-block:0}.star.pub b{font-size:clamp(28px,3.5vw,48px);line-height:1.08}.star.pub:hover b{transform:none}
+@media(max-width:760px){.star.pub>div{grid-template-columns:minmax(0,1fr)}.star svg{order:-1;min-height:0;aspect-ratio:1/1}.star.pub b{font-size:28px}}
 </style>
 <figure class="shot"><img id="city" src="city.jpg" width="1800" height="1012" alt="낮은 햇빛 아래 골목과 건물이 빼곡한 흰색 도시 모형"></figure>
-<section id="papers"><div class="g"><div class="side"><h2>논문과 발표</h2><p>골목의 온도를 재고, 그 차이를 누가 겪는지 묻는 글을 모았습니다.</p><div class="f" role="group" aria-label="논문 분류"><button aria-pressed="true" data-f="">전체</button><button aria-pressed="false" data-f="저널">저널</button><button aria-pressed="false" data-f="학회">학회</button></div></div><div id="list"></div></div></section>
+<section id="papers"><div id="lead"></div><div class="g"><div class="side"><h2>논문과 발표</h2><p>골목의 온도를 재고, 그 차이를 누가 겪는지 묻는 글을 모았습니다.</p><div class="f" role="group" aria-label="논문 분류"><button aria-pressed="true" data-f="">전체</button><button aria-pressed="false" data-f="저널">저널</button><button aria-pressed="false" data-f="학회">학회</button></div></div><div id="list"></div></div></section>
 
 <style>
 .tl{position:relative;--c:220px}.ax,.tr{display:grid;grid-template-columns:var(--c) minmax(0,1fr)}
@@ -94,31 +99,31 @@ dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;border-top
 </main></div>
 
 <style>
-footer{margin-top:clamp(88px,13vw,190px);padding-bottom:20px}
-footer h2{grid-column:1/8;font-size:clamp(38px,5.8vw,82px);line-height:1.08;letter-spacing:-.05em}.ask{grid-column:8/13}.ask p{margin-bottom:14px;max-width:24em}
-.mail{font-size:clamp(23px,2.7vw,38px);letter-spacing:-.035em;font-weight:500;overflow-wrap:anywhere;text-decoration-thickness:1px}
-#band{display:block;width:100%;height:clamp(240px,32vw,440px);margin-block:clamp(48px,7vw,100px) clamp(40px,5vw,72px);touch-action:pan-y}
-.ft>div{grid-column:span 3;min-height:120px}.ft a{display:block;width:max-content;padding-block:3px}
-@media(max-width:760px){footer h2,.ask{grid-column:1/-1}.ask{margin-top:32px}.ft>div{grid-column:span 6;margin-bottom:24px}.ft a{padding-block:8px}}
+footer{position:relative;background:#0f1115;color:#f4f4f1;margin-top:clamp(88px,13vw,190px);min-height:min(100vh,860px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(200px,24vw,300px);padding-block:clamp(44px,6vw,88px) 16px;overflow:hidden;--ink:#f4f4f1;--hot:#8fa8ff}
+#wave{position:absolute;inset:0;width:100%;height:100%}footer .w{position:relative;width:100%;pointer-events:none}footer a,footer button{pointer-events:auto}
+footer h2{font-size:clamp(38px,7vw,100px);line-height:1.06;letter-spacing:-.05em}footer p{margin-block:18px 0;font-size:18px}
+.mail{font-size:clamp(27px,5.4vw,78px);letter-spacing:-.045em;line-height:1.2;font-weight:700;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 3px no-repeat;transition:background-size .5s}.mail:hover{background-size:100% 3px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:28px}.end>*{padding-block:10px}
 </style>
-<footer id="contact"><div class="w"><div class="g"><h2 class="l">함께 연구할<br>분을 찾습니다</h2><div class="ask l" style="--d:.12s"><p>공동 연구, 발표 초청, 데이터 문의를 환영합니다.</p><a class="mail" href="mailto:seoyun@example.com">seoyun@example.com</a><br><button id="mail">이메일 주소 복사</button></div></div></div>
-<canvas id="band" aria-hidden="true"></canvas>
-<div class="w g ft"><div class="l"><span class="m">연구실</span></div><div class="l" style="--d:.08s"><p>도시기후 연구실<br>서울</p></div><div class="l" style="--d:.16s"><nav aria-label="하단 메뉴"><a href="#research">연구</a><a href="#papers">논문</a><a href="#cv">이력</a></nav></div><div class="l" style="--d:.24s"><p>© 2026 Seoyun Han</p><a href="#top">맨 위로</a></div></div></footer>
+<footer id="contact"><canvas id="wave" aria-hidden="true"></canvas>
+<div class="w"><div class="l"><h2>함께 연구할<br>분을 찾습니다</h2><p>공동 연구, 발표 초청, 데이터 문의를 환영합니다.</p></div></div>
+<div class="w"><a class="mail" href="mailto:seoyun@example.com">seoyun@example.com</a><br><button id="mail">이메일 주소 복사</button><div class="end m"><span>© 2026 Seoyun Han</span><a href="#top">맨 위로</a></div></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i),still=!document.documentElement.classList.contains('js');
 $('nm').innerHTML=[...'SEOYUN HAN'].map((c,i)=>c===' '?' ':`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
 const P=[[2026,'저널','Shade at Walking Height: Street-Level Heat in Dense Neighborhoods','도시기후 저널 (가상)','해가 움직이는 동안 건물 그림자가 보행로의 체감온도를 어떻게 바꾸는지, 걷는 사람의 높이에서 측정했습니다.'],[2025,'학회','Who Walks in the Heat? Mapping Exposure Beyond District Averages','도시환경 학술대회 (가상)','같은 동네 안에서도 더위에 노출되는 시간이 다르다는 점을 보행 경로로 살폈습니다.'],[2025,'저널','Placing Cooling Shelters under Limited Budgets','공간계획 저널 (가상)','걸어서 닿을 수 있는 사람을 기준으로 쉼터 위치를 고르는 방법을 제안했습니다.'],[2024,'학회','Low-Cost Sensors for Alley Microclimates','환경센싱 워크숍 (가상)','저가 센서를 골목에서 쓰기 위한 설치 높이와 보정 절차를 정리했습니다.']];
 const L=$('list'),btn=i=>`<button id="c${i}" data-i="${i}">인용 복사</button>`;
-L.innerHTML=P.map((p,i)=>`<article class="pub l" data-k="${p[1]}"><div><div><span class="m s">${p[0]} · ${p[1]} · ${p[3]}</span><b lang="en">${p[2]}</b><p class="s">${p[4]}</p>${btn(i)}</div><canvas id="q${i}" aria-hidden="true"></canvas></div></article>`).join('');
+L.innerHTML=P.map((p,i)=>!i?'':`<article class="pub l" data-k="${p[1]}"><div><div><span class="m s">${p[0]} · ${p[1]} · ${p[3]}</span><b lang="en">${p[2]}</b><p class="s">${p[4]}</p>${btn(i)}</div><canvas id="q${i}" aria-hidden="true"></canvas></div></article>`).join('');
+const LD=$('lead');{const p=P[0];LD.innerHTML=`<article class="pub star l" data-k="${p[1]}"><div><div class="tx"><div><span class="m">대표 논문 · ${p[0]} · ${p[3]}</span><b lang="en">${p[2]}</b><p>${p[4]}</p></div>${btn(0)}</div><svg id="sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="해가 지나가며 건물 그림자가 움직이는 그림"></svg></div></article>`}
 const T=[['건축학','학사',2016,2020],['도시계획학','석사',2020,2022],['도시환경공학','박사과정',2022,2027,1],['연구장학금','대학원',2022,2025],['골목 열환경 과제','연구조교',2023,2027,1],['공간 데이터 분석','강의조교',2023,2025],['도시기후 연구실','방문연구원',2025,2026]];
 $('ax').innerHTML=Array.from({length:11},(_,i)=>`<span><i>20</i>${16+i}</span>`).join('');
 $('tl').innerHTML=T.map((t,i)=>{const e=t[4]?'현재':t[3]-(i<2?0:1),r=t[2]===e?t[2]:t[2]+'–'+e;return`<div class="tr"><div><strong>${t[1]}</strong> <span class="s">${t[0]}</span><span class="m s rg">${r}</span></div><div class="tk"><div class="bar m${t[4]?' now':''}" style="--n:${i};--a:${(t[2]-2016)/11*100}%;--z:${(t[3]-t[2])/11*100}%" title="${r}"><span>${t[3]-t[2]>1?r:t[2]}</span></div></div></div>`}).join('');
 const copy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{b.textContent='복사할 수 없음'}setTimeout(()=>b.textContent=o,1600)};
-L.onclick=e=>{const b=e.target.closest('button');if(b){const p=P[b.dataset.i];copy(b,`Han, S. (${p[0]}). ${p[2]}. ${p[3]}.`)}};
+LD.onclick=L.onclick=e=>{const b=e.target.closest('button');if(b){const p=P[b.dataset.i];copy(b,`Han, S. (${p[0]}). ${p[2]}. ${p[3]}.`)}};
 $('mail').onclick=e=>copy(e.currentTarget,'seoyun@example.com');
 const F=[...document.querySelectorAll('.f button')];
-F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));L.querySelectorAll('.pub').forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.k!==b.dataset.f)});
+F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.pub').forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.k!==b.dataset.f)});
 if(!still){const io=new IntersectionObserver(s=>s.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.l').forEach(e=>io.observe(e))}
 
 /* 초상: 밝기 값을 가로선의 굵기로 그린다 */
@@ -146,7 +151,7 @@ function face(t){const[w,h]=size(C);if(!w)return;X.clearRect(0,0,w,h);pw+=((on?1
 
 /* 연구 그림: 칸을 가득 채우는 패턴 세 가지. 손을 대면 그 자리에서 반응한다 */
 const BL=['#e4ebff','#a9bdf8','#c6d4fc'],YE=['#fff4cf','#f3d064','#f9e29b'],GR=['#e0f4f1','#8fd0c8','#b9e3dd'];
-const PT=[['p0',0,BL,20],['p1',1,YE,10],['p2',2,GR,18],['q0',2,BL,8],['q1',0,GR,9],['q2',1,BL,5],['q3',2,YE,8],['band',0,BL,0]].map(([id,k,c,n])=>{const el=$(id),o={el,k,c,n,x:.5,y:.5,p:0,on:false};el.onpointermove=e=>{const b=el.getBoundingClientRect();o.x=(e.clientX-b.left)/b.width;o.y=(e.clientY-b.top)/b.height;o.on=true};el.onpointerleave=el.onpointercancel=()=>o.on=false;return o});
+const PT=[['p0',0,BL,20],['p1',1,YE,10],['p2',2,GR,18],['q1',0,GR,9],['q2',1,BL,5],['q3',2,YE,8]].map(([id,k,c,n])=>{const el=$(id),o={el,k,c,n,x:.5,y:.5,p:0,on:false};el.onpointermove=e=>{const b=el.getBoundingClientRect();o.x=(e.clientX-b.left)/b.width;o.y=(e.clientY-b.top)/b.height;o.on=true};el.onpointerleave=el.onpointercancel=()=>o.on=false;return o});
 const field=(u,v,t)=>.5+.5*Math.sin(u*4.2+Math.sin(v*3.4+t/2300)*1.7+t/1700)*Math.cos(v*3.6-t/2600+Math.sin(u*2.8-t/3100));
 const pat=o=>t=>{const k=o.k,[w,h]=size(o.el),z=o.el.getContext('2d'),nx=o.n||Math.max(16,Math.round(o.el.clientWidth/26)),s=w/nx,ny=Math.ceil(h/s);
  o.p+=((o.on?1:0)-o.p)*.09;z.fillStyle=o.c[0];z.fillRect(0,0,w,h);z.lineCap='round';
@@ -158,8 +163,19 @@ const pat=o=>t=>{const k=o.k,[w,h]=size(o.el),z=o.el.getContext('2d'),nx=o.n||Ma
    z.save();z.beginPath();z.rect(i*s,j*s,s+.5,s+.5);z.clip();z.translate(X,Y);z.rotate(a);z.fillStyle=(i+j)%3?o.c[2]:o.c[1];z.beginPath();z.moveTo(-s/2,-s/2);z.arc(-s/2,-s/2,s*(.62+.38*f),0,Math.PI/2);z.fill();z.fillStyle=o.c[0];z.beginPath();z.moveTo(-s/2,-s/2);z.arc(-s/2,-s/2,s*.32,0,Math.PI/2);z.fill();z.restore()}
   else{const a=f*Math.PI*1.5+Math.sin(u*3+t/3600)+hit*2.6,l=s*(.2+.3*f+hit*.25);z.strokeStyle=f>.55?o.c[1]:o.c[2];z.lineWidth=s*(.1+.26*f);z.beginPath();z.moveTo(X-Math.cos(a)*l,Y-Math.sin(a)*l);z.lineTo(X+Math.cos(a)*l,Y+Math.sin(a)*l);z.stroke()}
  }};
+/* 대표 논문: 해와 그림자 */
+const B=[[40,70,150],[140,56,220],[226,64,120],[320,52,180]],G=300;
+$('sun').innerHTML='<path d="M0 300H400V400H0Z" fill="#1b3594"/><path d="M-20 300A220 230 0 0 1 420 300" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 7"/><circle r="24" fill="#ffe28a"/>'+B.map(()=>'<path fill="#0f1f5e" fill-opacity=".75"/>').join('')+B.map(b=>`<path d="M${b[0]} ${G}V${G-b[2]}H${b[0]+b[1]}V${G}Z" fill="#f4f4f1"/><path class="sd" fill="#a9b8f0"/>`).join('')+'<path d="M0 300H400" stroke="#fff"/>';
+const SK=[...$('sun').querySelectorAll('path[fill-opacity]')],SD=[...$('sun').querySelectorAll('.sd')],SC=$('sun').querySelector('circle');
+function sun(t){const a=Math.PI*(.5+.36*Math.cos(t/4200)),sx=200-220*Math.cos(a),k=(200-sx)/220;SC.setAttribute('cx',sx);SC.setAttribute('cy',G-230*Math.sin(a));
+ B.forEach((b,i)=>{const o=-k*b[2]*.9,x=b[0],w=b[1],y=G+34+b[2]*.2;SK[i].setAttribute('d',`M${x} ${G}H${x+w}L${x+w-o} ${y}H${x-o}Z`);const s=w*(.22+.3*Math.abs(k)),l=k>0?x+w-s:x;SD[i].setAttribute('d',`M${l} ${G}V${G-b[2]}H${l+s}V${G}Z`)})}
+/* 바닥의 열 흐름 선 */
+const V=$('wave'),Y=V.getContext('2d');let vx=.5,vp=0,von=false;
+V.parentNode.onpointermove=e=>{vx=e.clientX/innerWidth;von=true};V.parentNode.onpointerleave=()=>von=false;
+function wave(t){const[w,h]=size(V);vp+=((von?1:0)-vp)*.05;Y.clearRect(0,0,w,h);Y.lineWidth=Math.max(1,w/1100);for(let i=0;i<46;i++){const blue=i%6===2;Y.beginPath();Y.strokeStyle=blue?'#7f9bff':'#f4f4f1';Y.globalAlpha=blue?.95:.12+.4*Math.sin(i/45*3.14);for(let x=0;x<=w+1;x+=w/120){const u=x/w,y=h*(.55+(i-22.5)/46*(.07+.4*Math.sin(u*3.3+.4+t/5200)**2+vp*.3*Math.exp(-((u-vx)**2)*40))+.055*Math.sin(u*6+t/1700+i*.05));x?Y.lineTo(x,y):Y.moveTo(x,y)}Y.stroke()}Y.globalAlpha=1}
+
 const im=$('city'),slide=()=>{const b=im.parentNode.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)));im.style.transform=`translateY(${-k*15}%)`};if(!still){addEventListener('scroll',slide,{passive:true});slide()}
-const seen=new Map(),jobs=[[C,face],...PT.map(o=>[o.el,pat(o)])];
+const seen=new Map(),jobs=[[C,face],...PT.map(o=>[o.el,pat(o)]),[$('sun'),sun],[V,wave]];
 function draw(t){jobs.forEach(j=>j[1](t))}
 if(still){draw(9e3);addEventListener('resize',()=>draw(9e3))}
 else{const vis=new IntersectionObserver(s=>s.forEach(e=>seen.set(e.target,e.isIntersecting)),{rootMargin:'120px'});jobs.forEach(j=>vis.observe(j[0]));
