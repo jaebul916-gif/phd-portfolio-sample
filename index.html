@@ -15,6 +15,7 @@ a{color:inherit;text-underline-offset:4px}a:hover,button:hover{color:var(--hot)}
 .m,button{font:14px/1.5 "DM Mono","Noto Sans KR",monospace}.s{color:var(--sub)}
 button{color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+section:focus,footer:focus{outline:0}
 section{padding-top:clamp(88px,13vw,190px)}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
 /* 선이 그려지고 내용이 올라오는 등장 효과 */
@@ -23,6 +24,12 @@ section{padding-top:clamp(88px,13vw,190px)}
 .js .l.on::before{transform:none}.js .l.on>*{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body id="top">
+<script>
+/* 새로 열거나 새로고침하면 항상 맨 위에서 시작한다 */
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+addEventListener('pageshow',()=>scrollTo({top:0,behavior:'instant'}));
+</script>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window)document.documentElement.className='js'</script>
 
 <style>
@@ -129,6 +136,8 @@ const $=i=>document.getElementById(i),still=!document.documentElement.classList.
 $('nm').innerHTML='<span aria-hidden="true">'+[...'Seoyun Han'].map((c,i)=>c===' '?'&nbsp;':`<i style="--i:${i}">${c}</i>`).join('')+'</span>';
 /* 이름을 화면 폭에 꼭 맞춘다 */
 const fit=()=>{const h=$('nm');h.style.fontSize='100px';h.style.fontSize=100*h.parentNode.clientWidth/h.firstChild.getBoundingClientRect().width+'px'};fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
+/* 메뉴 이동은 주소에 # 표시를 남기지 않는다 */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const d=document.querySelector(a.getAttribute('href'));if(!d)return;e.preventDefault();menu(false);d===document.body?scrollTo({top:0}):d.scrollIntoView();if(d!==document.body){d.tabIndex=-1;d.focus({preventScroll:true})}});
 /* 메뉴 */
 const root=document.documentElement,mb=$('mb'),menu=v=>{root.classList.toggle('open',v);if(still&&v)draw(9e3);mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'메뉴 닫기':'메뉴 열기')};
 mb.onclick=()=>menu(!root.classList.contains('open'));$('menu').onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false)}});matchMedia('(min-width:761px)').addEventListener('change',()=>menu(false));
