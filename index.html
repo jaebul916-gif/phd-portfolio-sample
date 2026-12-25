@@ -75,13 +75,13 @@ dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;border-top
 </div>
 
 <style>
-.hd{margin-bottom:clamp(32px,5vw,72px)}.hd h2{grid-column:1/8}.hd p{grid-column:8/13;align-self:end}
-.tp{grid-column:span 6}.tp p{max-width:34em}.tp svg{width:100%;display:block;background:var(--pic);stroke:var(--ink);fill:none;stroke-width:1.5;margin-bottom:20px}.tp p{margin-block:8px 14px}
+.hd{margin-bottom:clamp(44px,5.5vw,80px);padding-top:18px}.hd h2{grid-column:1/8}.hd p{grid-column:8/13;align-self:end}
+.tp h3{border-block:1px solid var(--ink);padding-block:13px;margin-bottom:18px}.tp{grid-column:span 6}.tp p{max-width:34em}.tp svg{width:100%;display:block;background:var(--pic);stroke:var(--ink);fill:none;stroke-width:1.5;margin-bottom:20px}.tp p{margin-block:0 14px}
 @media(max-width:760px){.hd h2,.hd p,.tp{grid-column:1/-1}.hd p{margin-top:10px}.tp+.tp{margin-top:44px}}
 .pt{display:block;width:100%;height:clamp(250px,31vw,410px);margin-bottom:22px;touch-action:pan-y}.tp h3{font-size:clamp(22px,2.1vw,28px);font-weight:500;letter-spacing:-.03em}
 
 </style>
-<section id="research"><div class="g hd"><h2>두 가지 연구</h2><p class="s">골목의 온도를 지도로 그리고, 그 지도를 정책으로 옮깁니다.</p></div>
+<section id="research"><div class="g hd l"><h2>두 가지 연구</h2><p class="s">골목의 온도를 지도로 그리고, 그 지도를 정책으로 옮깁니다.</p></div>
 <div class="g">
 <article class="tp l"><div><canvas class="pt" id="p1" role="img" aria-label="지도 조각처럼 회전하는 노란 타일 패턴"></canvas><h3>골목 폭염 취약성 지도</h3><p>보행 높이의 센서로 골목마다 다른 체감온도를 재고, 고령 인구와 주거 형태, 쉼터까지의 보행 시간을 겹쳐 실제로 위험한 구역을 찾습니다. 평균에 가려진 집단을 드러냅니다.</p><span class="m s">현장 측정과 공간 통계, 2023–현재</span></div></article>
 <article class="tp l" style="--d:.12s"><div><canvas class="pt" id="p2" role="img" aria-label="걷는 길처럼 방향을 바꾸는 민트색 선 패턴"></canvas><h3>그늘길과 쉼터 배치</h3><p>한정된 예산으로 어디에 그늘과 쉼터를 두어야 많은 사람이 안전하게 걸을 수 있는지 계산하고, 주민 워크숍에서 검증합니다.</p><span class="m s">최적화와 참여 설계, 2025–현재</span></div></article>
@@ -96,10 +96,10 @@ dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;border-top
 .star{padding-block:0 64px}.star::before{display:none}.star>div{background:#2445bd;color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .star .tx{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}.star b{font-size:clamp(28px,3.5vw,48px);line-height:1.08;margin-block:14px 18px}.star button{align-self:start}.star button:hover{color:#ffe28a}
 .star svg{width:100%;height:100%;min-height:300px;display:block}
-.ph2{margin-bottom:clamp(28px,3.4vw,48px)}.rt{grid-column:8/13;align-self:end}.rt .f{margin-top:12px}h3.side{font-size:clamp(22px,2.1vw,28px);font-weight:500;letter-spacing:-.03em}#lead{margin-bottom:clamp(44px,5.5vw,80px)}@media(max-width:760px){.rt{grid-column:1/-1}h3.side{margin-bottom:20px}}.star.pub>div{display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}.star.pub{padding-block:0}.star.pub b{font-size:clamp(28px,3.5vw,48px);line-height:1.08}.star.pub:hover b{transform:none}
+.ph2{padding-bottom:clamp(22px,2.6vw,36px);border-bottom:1px solid var(--ink);margin-bottom:14px}#list .pub b{border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:16px}.star.pub b{border-bottom:1px solid #ffffff70;padding-bottom:20px}.rt{grid-column:8/13;align-self:end}.rt .f{margin-top:12px}h3.side{font-size:clamp(22px,2.1vw,28px);font-weight:500;letter-spacing:-.03em}#lead{margin-bottom:clamp(44px,5.5vw,80px)}@media(max-width:760px){.rt{grid-column:1/-1}h3.side{margin-bottom:20px}}.star.pub>div{display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}.star.pub{padding-block:0}.star.pub b{font-size:clamp(28px,3.5vw,48px);line-height:1.08}.star.pub:hover b{transform:none}
 @media(max-width:760px){.star.pub>div{grid-template-columns:minmax(0,1fr)}.star svg{order:-1;min-height:0;aspect-ratio:1/1}.star.pub b{font-size:28px}}
 </style>
-<section id="papers"><div class="g hd ph2"><h2>논문과 발표</h2><div class="rt"><p class="s">골목의 온도를 재고, 그 차이를 누가 겪는지 묻는 글을 모았습니다.</p><div class="f" role="group" aria-label="논문 분류"><button aria-pressed="true" data-f="">전체</button><button aria-pressed="false" data-f="저널">저널</button><button aria-pressed="false" data-f="학회">학회</button></div></div></div><div id="lead"></div><div class="g"><h3 class="side">다른 논문과 발표</h3><div id="list"></div></div></section>
+<section id="papers"><div class="g hd ph2 l"><h2>논문과 발표</h2><div class="rt"><p class="s">골목의 온도를 재고, 그 차이를 누가 겪는지 묻는 글을 모았습니다.</p><div class="f" role="group" aria-label="논문 분류"><button aria-pressed="true" data-f="">전체</button><button aria-pressed="false" data-f="저널">저널</button><button aria-pressed="false" data-f="학회">학회</button></div></div></div><div id="lead"></div><div class="g"><h3 class="side">다른 논문과 발표</h3><div id="list"></div></div></section>
 
 <style>
 .tl{position:relative;--c:220px}.ax,.tr{display:grid;grid-template-columns:var(--c) minmax(0,1fr)}
@@ -112,7 +112,7 @@ dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;border-top
 @media(max-width:760px){.ax{display:block}.ax span{padding-left:3px;font-size:13px}.ax span:nth-child(even){font-size:0}.tr{display:block;padding-top:10px}.tk{height:46px;margin-top:4px}.bar{top:6px;bottom:12px}.bar span,.ax i{display:none}.rg{display:block;float:right}.tools>div{grid-column:1/-1;margin-bottom:28px}}
 .ax i{font-style:normal}@media(min-width:761px){.rg{display:none}}
 </style>
-<section id="cv"><div class="g hd"><h2>이력</h2><p class="s">건축에서 도시로, 다시 골목으로 이어진 10년입니다.</p></div>
+<section id="cv"><div class="g hd l"><h2>이력</h2><p class="s">건축에서 도시로, 다시 골목으로 이어진 10년입니다.</p></div>
 <div class="tl l"><div><div class="ax m s"><div id="ax"></div></div><div id="tl"></div></div></div>
 <div class="g tools"><div class="l"><span class="m s">분석</span><p>Python, R, QGIS</p></div><div class="l" style="--d:.12s"><span class="m s">현장</span><p>센서 설치, 보행 조사, 심층 면담</p></div><div class="l" style="--d:.24s"><span class="m s">수상</span><p>2025 학회 우수 발표상</p></div></div>
 </section>
